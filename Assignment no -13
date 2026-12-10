@@ -1,0 +1,67 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Student {
+public:
+    int roll;
+    string name;
+    float marks;
+
+    void getData() {
+        cout << "Enter Roll Number: ";
+        cin >> roll;
+
+        cout << "Enter Name: ";
+        cin >> name;
+
+        cout << "Enter Marks: ";
+        cin >> marks;
+    }
+
+    void display() {
+        cout << "\nRoll Number: " << roll;
+        cout << "\nName: " << name;
+        cout << "\nMarks: " << marks << endl;
+    }
+};
+
+int main() {
+    Student s;
+    int choice;
+
+    cout << "1. Store Student Record";
+    cout << "\n2. Display Student Records";
+    cout << "\nEnter choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        ofstream file("student.txt", ios::app);
+
+        s.getData();
+        file << s.roll << " "
+             << s.name << " "
+             << s.marks << endl;
+
+        file.close();
+
+        cout << "Record Saved Successfully!";
+    }
+
+    else if (choice == 2) {
+        ifstream file("student.txt");
+
+        while (file >> s.roll >> s.name >> s.marks) {
+            s.display();
+        }
+
+        file.close();
+    }
+
+    else {
+        cout << "Invalid Choice!";
+    }
+
+    return 0;
+}
