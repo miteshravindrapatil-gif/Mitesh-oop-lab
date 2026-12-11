@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+class Book {
+    string name;
+    int price;
+
+public:
+    Book() {
+        name = "C++ Programming";
+        price = 500;
+    }
+
+    Book(string n, int p) {
+        name = n;
+        price = p;
+    }
+
+    void display() {
+        cout << "Book Name: " << name << endl;
+        cout << "Book Price: " << price << endl;
+    }
+};
+
+int main() {
+    Book b1;
+    Book b2("Java Programming", 600);
+
+    b1.display();
+    b2.display();
+
+    return 0;
+}
