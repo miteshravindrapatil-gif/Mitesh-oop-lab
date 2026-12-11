@@ -1,0 +1,24 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ofstream file("data.txt", ios::out);
+    file << "Hello Student";
+    file.close();
+
+    ofstream update("data.txt", ios::app);
+    update << "\nWelcome to OOP";
+    update.close();
+
+    ifstream read("data.txt");
+    string line;
+
+    while (getline(read, line)) {
+        cout << line << endl;
+    }
+
+    read.close();
+
+    return 0;
+}
